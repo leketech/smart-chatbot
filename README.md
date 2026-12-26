@@ -210,13 +210,13 @@ The GitHub Actions workflow automatically:
 2. **Security Scan** - Scans for vulnerabilities with Trivy
 3. **Terraform Validate** - Checks infrastructure code
 4. **Terraform Plan** - Previews infrastructure changes
-5. **Deploy** - Applies changes to AWS (on push to main/develop)
+5. **Deploy** - Applies changes to AWS (only when started from the Actions tab)
 6. **Post-Deploy Tests** - Validates deployment
 
 ### Pipeline Triggers
 
-- **Push to `main`** → Deploy to Production
-- **Push to `develop`** → Deploy to Development
+- **Run workflow on `main`** → Deploy to Production
+- **Run workflow on `develop`** → Deploy to Development
 - **Pull Request** → Run tests and validation only
 - **Manual** → Workflow dispatch
 

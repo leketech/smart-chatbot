@@ -5,6 +5,7 @@ on:
     branches: [ main, develop ]
   pull_request:
     branches: [ main, develop ]
+  workflow_dispatch:
 
 jobs:
   validate:
@@ -35,6 +36,8 @@ jobs:
 
   deploy:
     needs: validate
+    # Runs only when someone starts it from the Actions tab
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     environment: 
       name: ${{ github.ref == 'refs/heads/main' && 'production' || 'development' }}
